@@ -39,7 +39,10 @@ jobs:
       run:
         shell: ${{ matrix.shell }}
     steps:
-      - uses: actions/checkout@v7.0.1
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Install dependencies (apt)
         if: ${{ startsWith(matrix.os, 'ubuntu') }}
         timeout-minutes: 5
