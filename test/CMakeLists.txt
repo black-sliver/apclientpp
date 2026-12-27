@@ -34,6 +34,11 @@ target_include_directories(TestBasic
         PRIVATE ${websocketpp_SOURCE_DIR})
 target_compile_definitions(TestBasic
         PRIVATE AP_NO_SCHEMA ASIO_STANDALONE _WEBSOCKETPP_CPP11_THREAD_)
+# asio's RFC2818 code is incompatible to OpenSSL 4.x
+# when using asio >= 1.16.1, we don't need it and can disable the code by defining the include guard
+target_compile_definitions(TestBasic
+        PRIVATE ASIO_SSL_RFC2818_VERIFICATION_HPP)
+
 if(WIN32 OR MSYS OR MINGW)
     target_link_libraries(TestBasic
             PRIVATE crypt32 # required for system cert loading with OpenSSL
