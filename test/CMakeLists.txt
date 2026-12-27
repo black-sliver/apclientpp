@@ -13,12 +13,12 @@ FetchContent_Declare(
 # Desktop-only, without submodule:
 #FetchContent_Declare(
 #        wswrap
-#        URL https://github.com/black-sliver/wswrap/archive/aeba7ac428028723fb26ce92488f260660f786b1.zip)
+#        URL https://github.com/black-sliver/wswrap/archive/ffa126bd30decff6cc51e68a66938ab61bbee21f.zip)
 # Complete, with submodule:
 FetchContent_Declare(
         wswrap
         GIT_REPOSITORY https://github.com/black-sliver/wswrap.git
-        GIT_TAG aeba7ac428028723fb26ce92488f260660f786b1)
+        GIT_TAG ffa126bd30decff6cc51e68a66938ab61bbee21f)
 
 FetchContent_MakeAvailable(asio json websocketpp wswrap)
 
